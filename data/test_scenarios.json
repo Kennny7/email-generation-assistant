@@ -1,0 +1,120 @@
+[
+    {
+    "id": 1,
+    "intent": "Follow up after a networking event",
+    "facts": [
+        "Met at the Tech Summit happy hour",
+        "Mentioned interest in our AI-powered analytics tool",
+        "Wanted a case study from the finance sector"
+    ],
+    "tone": "Warm and professional"
+    },
+
+    {
+    "id": 2,
+    "intent": "Request an extension on a project deadline",
+    "facts": [
+        "Current deadline is Friday",
+        "Team member unexpectedly out sick",
+        "New proposed deadline is next Wednesday",
+        "Will deliver a partial preview on Friday"
+    ],
+    "tone": "Respectful and proactive"
+    },
+
+    {
+    "id": 3,
+    "intent": "Introduce a new team member to a client",
+    "facts": [
+        "Name is Dr. Sarah Chen",
+        "PhD in Computational Linguistics",
+        "Will be the lead on the NLP module",
+        "Starting next Monday"
+    ],
+    "tone": "Enthusiastic and reassuring"
+    },
+
+    {
+    "id": 4,
+    "intent": "Decline a vendor proposal politely",
+    "facts": [
+        "Pricing is outside current budget",
+        "Feature set is impressive but more than we need",
+        "Would like to revisit in Q4"
+    ],
+    "tone": "Courteous and final"
+    },
+
+    {
+    "id": 5,
+    "intent": "Confirm receipt of a job application",
+    "facts": [
+        "Position: Senior AI Engineer",
+        "Application received on March 10",
+        "Next step: technical assessment sent via email",
+        "Deadline for assessment is 7 days"
+    ],
+    "tone": "Clear and encouraging"
+    },
+
+    {
+    "id": 6,
+    "intent": "Announce a company policy change",
+    "facts": [
+        "Remote work policy updated to 3 days in-office",
+        "Effective June 1",
+        "Reason: enhance cross-team collaboration",
+        "Town hall Q&A scheduled for May 20"
+    ],
+    "tone": "Transparent and empathetic"
+    },
+
+    {
+    "id": 7,
+    "intent": "Ask for a letter of recommendation",
+    "facts": [
+        "Worked together for 2 years on Project Atlas",
+        "Deadline for submission is April 5",
+        "Applying to Stanford MBA program",
+        "Attached updated resume and talking points"
+    ],
+    "tone": "Grateful and professional"
+    },
+
+    {
+    "id": 8,
+    "intent": "Provide a project status update",
+    "facts": [
+        "Completed user research phase",
+        "Design mockups 80% done",
+        "Engineering starts in 2 weeks",
+        "Risk: API rate limits may slow initial launch"
+    ],
+    "tone": "Concise and data-driven"
+    },
+
+    {
+    "id": 9,
+    "intent": "Invite a speaker to a webinar",
+    "facts": [
+        "Webinar title: The Future of Edge AI",
+        "Date: July 12 at 11am PT",
+        "Audience: 500+ technical leaders",
+        "Offering a ₹46,693 INR honorarium or charity donation"
+    ],
+    "tone": "Persuasive and respectful"
+    },
+
+    {
+    "id": 10,
+    "intent": "Apologize for a billing error",
+    "facts": [
+        "Customer was overcharged ₹3,840 INR",
+        "Refund processed on March 15",
+        "Issue was a system glitch now fixed",
+        "Added ₹1,865 INR credit for future use"
+    ],
+    "tone": "Sincere and solution-oriented"
+    }
+
+]

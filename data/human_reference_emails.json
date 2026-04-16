@@ -1,0 +1,61 @@
+[
+   {
+    "id": 1,
+    "subject": "Great connecting at Tech Summit!",
+    "body": "Hi [Name], It was a pleasure meeting you at the happy hour yesterday. I recall you mentioned your team is exploring AI-powered analytics tools. I’ve attached the finance sector case study you requested – it highlights how a major bank reduced reporting time by 40%. Let me know if you’d like to hop on a quick call to dive deeper. Best, [Your Name]"
+    },
+
+    {
+    "id": 2,
+    "subject": "Request: Extension on Q2 Report Deadline to Wednesday",
+    "body": "Dear [Name], I’m writing to request a short extension on the Q2 report currently due this Friday. One of our key analysts is out sick unexpectedly, which has set us back slightly. We can provide a detailed preview of the findings by Friday, with the final, polished report delivered by end of day next Wednesday. I appreciate your understanding and flexibility. Best, [Your Name]"
+    },
+
+    {
+    "id": 3,
+    "subject": "Exciting update – new lead for your NLP project",
+    "body": "Hi [Client Name], I’m thrilled to introduce Dr. Sarah Chen, who will be stepping in as the lead on the NLP module starting next Monday. Sarah holds a PhD in Computational Linguistics and has extensive experience deploying language models in production. She’ll be reaching out shortly to schedule a kickoff. I’m confident you’ll enjoy working with her. Best, [Your Name]"
+    },
+
+    {
+    "id": 4,
+    "subject": "Update regarding your proposal",
+    "body": "Dear [Vendor Rep], Thank you for the detailed proposal. While we were impressed by the feature set, the pricing exceeds our allocated budget for this phase. Given our current needs, we’ve decided not to proceed at this time. However, we will keep your information on file and may revisit the conversation as we plan for Q4. We appreciate your time. Best, [Your Name]"
+    },
+
+    {
+    "id": 5,
+    "subject": "Application Received: Senior AI Engineer",
+    "body": "Dear [Candidate], Thank you for applying for the Senior AI Engineer role. We received your application on March 10. As a next step, please check your inbox for a link to a technical assessment (also copied below). You have 7 days to complete it. We look forward to reviewing your work. Best, [Hiring Team]"
+    },
+
+    {
+    "id": 6,
+    "subject": "Update to our remote work guidelines (effective June 1)",
+    "body": "Team, I want to share an update to our remote work approach. Starting June 1, we will shift to a hybrid model of 3 days per week in the office. This change is designed to boost cross-team collaboration and in-person connection. We understand adjustments take time, so we’ve scheduled a Town Hall on May 20 to answer all your questions. Thank you for your commitment. Best, [Leadership]"
+    },
+
+    {
+    "id": 7,
+    "subject": "Request: Letter of Recommendation for Stanford MBA",
+    "body": "Dear [Former Manager], I hope you’re doing well. I’m reaching out to ask if you would be willing to write a letter of recommendation for my application to the Stanford MBA program. I truly valued our two years collaborating on Project Atlas and believe you could speak best to my contributions. The deadline is April 5. I’ve attached my current resume and a few talking points to make it easier. Thank you so much for considering this. Warmly, [Your Name]"
+    },
+
+    {
+    "id": 8,
+    "subject": "Project Orion Status Update – Week 12",
+    "body": "Hi Team, Quick update: User research is complete and insights are being synthesized. Design mockups are at 80% completion. Engineering kickoff remains on track for two weeks from today. One risk to flag: potential API rate limits may impact the initial launch velocity; we’re exploring caching options. Best, [Your Name]"
+    },
+
+    {
+    "id": 9,
+    "subject": "Invitation to speak: \"The Future of Edge AI\" webinar (July 12)",
+    "body": "Dear [Speaker Name], I’m writing on behalf of the AI Trends Forum. We would be honored if you would consider speaking at our upcoming webinar, \"The Future of Edge AI,\" on July 12 at 11am PT. The audience includes over 500 technical leaders. We offer a $500 honorarium (or a donation to a charity of your choice) as a token of appreciation. I hope you’ll consider joining us. Best, [Your Name]"
+    },
+
+    {
+    "id": 10,
+    "subject": "Our sincere apologies – billing error correction",
+    "body": "Dear [Customer Name], I’m writing to apologize for an error on your recent invoice. You were overcharged $45.99 due to a system glitch that has now been resolved. A refund for that amount was processed on March 15 and should appear in 3-5 business days. As a gesture of goodwill, we’ve also added a $20 credit to your account for future use. We value your business and regret the inconvenience. Sincerely, [Support Team]"
+    }
+]
