@@ -1,7 +1,18 @@
 
 # Email Generation Assistant – AI Engineer Assessment
 
+<div align="center">
+
+![Python](https://img.shields.io/badge/Python-3.10+-blue)
+![License](https://img.shields.io/badge/License-MIT-green) 
+![Repo Size](https://img.shields.io/github/repo-size/Kennny7/email-generation-assistant) 
+![Last Commit](https://img.shields.io/github/last-commit/Kennny7/email-generation-assistant)  
+![Issues](https://img.shields.io/github/issues/yourusername/email-generation-assistant)
+![Stars](https://img.shields.io/github/stars/Kennny7/email-generation-assistant)
+
 A professional-grade prototype that generates polished, context-aware emails from structured user inputs using advanced prompt engineering strategies. This project also includes a rigorous evaluation framework to benchmark multiple LLM approaches.
+
+</div>
 
 ---
 
@@ -29,6 +40,17 @@ A professional-grade prototype that generates polished, context-aware emails fro
 </details>
 
 ---
+## Why This Project Matters
+
+This project demonstrates:
+
+- Practical application of prompt engineering
+- Comparative evaluation of LLM strategies
+- Building production-style AI pipelines
+- Designing domain-specific evaluation metrics
+
+It reflects real-world AI engineering challenges rather than toy examples.
+---
 
 ## Project Overview
 
@@ -46,6 +68,76 @@ Two advanced prompting paradigms are implemented and compared:
 - **Model B:** Role-Playing with Strict Constraints
 
 A custom evaluation pipeline benchmarks both models across 10 curated test scenarios using quantitative metrics.
+
+---
+
+## Quick Demo
+
+### Input
+```json
+{
+  "intent": "Request deadline extension",
+  "key_facts": [
+    "Project delay due to unforeseen dependency",
+    "New deadline requested: Friday",
+    "Work is 90% complete"
+  ],
+  "tone": "Professional and apologetic"
+}
+
+```
+
+### Output (Model A Example)
+```
+Subject: Request for Extension on Project Deadline
+
+Dear [Manager's Name],
+
+I hope you are doing well.
+
+I am writing to request a short extension for the current project deadline. Due to an unforeseen dependency issue, progress was temporarily delayed. However, I am pleased to inform you that the work is now approximately 90% complete.
+
+I would greatly appreciate it if the deadline could be extended to this Friday to ensure the final deliverable meets expected quality standards.
+
+Thank you for your understanding.
+
+Best regards,  
+[Your Name]
+
+```
+
+---
+
+
+## Architecture Overview
+
+<details>
+<summary>Expand</summary>
+
+The system is designed as a modular pipeline:
+
+1. **Input Layer**
+   - Loads structured test scenarios
+
+2. **Prompt Layer**
+   - Model A: Few-shot + Chain-of-Thought
+   - Model B: Role-based constrained prompting
+
+3. **LLM Abstraction Layer**
+   - Unified client (`llm_client.py`)
+   - Supports OpenAI, Anthropic, Google, HuggingFace
+
+4. **Generation Layer**
+   - Produces structured email outputs
+
+5. **Evaluation Layer**
+   - Computes FIR, TAS, SFI metrics
+
+6. **Persistence Layer**
+   - JSON outputs
+   - CSV evaluation reports
+
+</details>
 
 ---
 
@@ -77,6 +169,7 @@ A custom evaluation pipeline benchmarks both models across 10 curated test scena
 
 email-generation-assistant/
 ├── README.md
+├── LICENSE.md
 ├── requirements.txt
 ├── .env
 ├── venv
@@ -107,7 +200,9 @@ email-generation-assistant/
 │       └── llm_client.py            
 ├── tests/
 │   └── test_metrics.py
-│	└── test_data_loading.py             
+│	└── test_data_loading.py
+	└── test_model_availability.py
+	└── test_rate_limits.py             
 └── notebooks/
     └── analysis.ipynb   
 
@@ -143,14 +238,15 @@ flowchart TD
 
 <div align="left">
 
-Python 3.10+
-OpenAI API
-Anthropic Claude
-Google Gemini
-RapidFuzz
-LanguageTool
-Pandas
-python-dotenv
+- Python 3.10+
+- OpenAI API
+- Anthropic Claude
+- Hugging Face
+- Google Gemini
+- RapidFuzz
+- LanguageTool
+- Pandas
+- python-dotenv
 
 </div>
 
@@ -162,7 +258,7 @@ python-dotenv
 
 * Python 3.10+
 * pip
-* At least one API key (OpenAI, Anthropic, or Google)
+* At least one API key (OpenAI, Anthropic, Google, HuggingFace)
 
 ---
 
@@ -191,8 +287,9 @@ pip install -r requirements.txt
 
 4. Configure environment variables
 
+Open:
 ```bash
-cp .env.example .env
+vim .env
 ```
 
 Edit `.env`:
@@ -201,12 +298,44 @@ Edit `.env`:
 OPENAI_API_KEY=your_openai_key_here
 ANTHROPIC_API_KEY=your_anthropic_key_here
 GOOGLE_API_KEY=your_google_key_here
+HUGGINGFACE_API_KEY=your_huggingface_key_here
 ```
 
-5. Verify setup
+5. Configure model & provider (IMPORTANT)
+
+Open:
+```bash
+vim src/config.py
+```
+Update the model configurations:
+
+```Python
+
+MODEL_A_CONFIG = {
+    "provider": "google",
+    "model_name": "models/gemini-2.0-flash",
+    "temperature": 0.3,
+    "max_tokens": 1024,
+}
+
+MODEL_B_CONFIG = {
+    "provider": "huggingface",
+    "model_name": "Qwen/Qwen3.5-27B",
+    "temperature": 0.2,
+    "max_tokens": 1024,
+}
+```
+
+Notes: 
+- Available providers: openai | anthropic | google | huggingface
+- Providers must match the model (no cross-provider models)
+- Use google or huggingface if you want free usage
+- You can change models anytime for experimentation
+
+6. Verify setup
 
 ```bash
-python -c "from src.config import OPENAI_API_KEY; print('Configuration loaded')"
+python -c "from src.config import GOOGLE_API_KEY; print('Configuration loaded')"
 ```
 
 ---
@@ -226,6 +355,28 @@ Outputs:
 * `outputs/model_a_generations.json`
 * `outputs/model_b_generations.json`
 
+---
+## Troubleshooting
+
+<details>
+<summary>Expand</summary>
+
+### API Key Not Found
+Ensure `.env` is properly configured.
+
+### Rate Limits
+Reduce request frequency or increase retry delay.
+
+### Empty Outputs
+Check:
+- Prompt templates
+- API response parsing
+- Model configuration
+
+### Evaluation Fails
+Ensure generation step has been run first.
+
+</details>
 ---
 
 ### Evaluate
@@ -270,6 +421,32 @@ src/config.py
 | MAX_RETRIES         | API retry attempts    |
 | RETRY_DELAY_SECONDS | Delay between retries |
 
+---
+## Design Decisions
+
+<details>
+<summary>Expand</summary>
+
+### Why Few-Shot + Chain-of-Thought?
+- Improves reasoning and structured output
+- Helps ensure inclusion of key facts
+
+### Why Role-Playing Strategy?
+- Enforces tone consistency
+- Produces more natural email flow
+
+### Why Custom Metrics Instead of BLEU/ROUGE?
+- Traditional NLP metrics fail for email quality
+- Needed domain-specific evaluation:
+  - Fact recall
+  - Tone correctness
+  - Structural professionalism
+
+### Why LLM-as-a-Judge for Tone?
+- Tone is subjective and hard to quantify
+- LLM evaluation provides scalable approximation
+
+</details>
 ---
 
 ## Custom Metrics Explained
@@ -359,6 +536,18 @@ Includes:
 
 ---
 
+## Extending the Project
+
+You can extend this system in several directions:
+
+- Add new prompting strategies (ReAct, Self-Consistency)
+- Integrate RAG for context-aware email generation
+- Add user personalization memory
+- Deploy as API (FastAPI / Flask)
+- Build UI (Streamlit / React)
+- Add feedback loop for continuous improvement
+---
+
 ## License
 
 MIT License
@@ -366,13 +555,8 @@ MIT License
 ```
 Permission is hereby granted, free of charge, to any person obtaining a copy
 ...
-```
 
-See full license in:
-
-```
-LICENSE
-```
+See the full license here: [LICENSE](LICENSE)
 
 ---
 

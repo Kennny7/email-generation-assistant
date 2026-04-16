@@ -43,12 +43,12 @@ htmlcov/
 .pytest_cache/
 
 # Outputs (generated files)
-outputs/model_a_generations.json
-outputs/model_b_generations.json
-outputs/evaluation_results.csv
+# outputs/model_a_generations.json
+# outputs/model_b_generations.json
+# outputs/evaluation_results.csv
 
 # Secrets / configs
-src/config.py
+# src/config.py
 
 # Temporary files
 *.tmp

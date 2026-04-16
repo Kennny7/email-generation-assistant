@@ -1,6 +1,6 @@
 """
 Unified LLM client interface with provider-specific implementations.
-Supports OpenAI, Anthropic, and Google (Gemini) with retry logic.
+Supports OpenAI, Anthropic, Google (Gemini), and Hugging Face Inference API with retry logic.
 """
 
 import time
@@ -12,6 +12,7 @@ from src.config import (
     OPENAI_API_KEY,
     ANTHROPIC_API_KEY,
     GOOGLE_API_KEY,
+    HUGGINGFACE_API_KEY,
     MAX_RETRIES,
     RETRY_DELAY_SECONDS,
 )
@@ -128,17 +129,10 @@ class GoogleClient(BaseLLMClient):
         if not self.api_key:
             raise LLMClientError("GOOGLE_API_KEY is not set in environment.")
         try:
-            import google.generativeai as genai
-            genai.configure(api_key=self.api_key)
-            self.model = genai.GenerativeModel(
-                model_name=self.model_name,
-                generation_config={
-                    "temperature": self.temperature,
-                    "max_output_tokens": self.max_tokens,
-                }
-            )
+            from google import genai
+            self.client = genai.Client(api_key=self.api_key)
         except ImportError:
-            raise LLMClientError("Google generativeai library not installed. Run: pip install google-generativeai")
+            raise LLMClientError("Google genai library not installed. Run: pip install google-genai")
 
     def generate(self, prompt: str, system_prompt: Optional[str] = None) -> str:
         # Combine system prompt into user prompt for Gemini (no native system role)
@@ -147,10 +141,69 @@ class GoogleClient(BaseLLMClient):
             full_prompt = f"{system_prompt}\n\n{prompt}"
 
         def _call():
-            response = self.model.generate_content(full_prompt)
+            from google.genai import types
+            response = self.client.models.generate_content(
+                model=self.model_name,
+                contents=full_prompt,
+                config=types.GenerateContentConfig(
+                    temperature=self.temperature,
+                    max_output_tokens=self.max_tokens,
+                )
+            )
             return response.text.strip()
 
         logger.info(f"Calling Google model {self.model_name}")
+        return self._retry_with_backoff(_call)
+
+
+class HuggingFaceClient(BaseLLMClient):
+    """Hugging Face Inference API client (free tier supported)."""
+
+    def _validate_credentials(self) -> None:
+        if not self.api_key:
+            raise LLMClientError("HUGGINGFACE_API_KEY is not set in environment.")
+        try:
+            import requests
+            self.requests = requests
+        except ImportError:
+            raise LLMClientError("Requests library not installed. Run: pip install requests")
+
+    def generate(self, prompt: str, system_prompt: Optional[str] = None) -> str:
+        # Hugging Face text generation models expect a single prompt.
+        # We'll combine system prompt into the user prompt using a chat template format.
+        full_prompt = prompt
+        if system_prompt:
+            full_prompt = f"System: {system_prompt}\n\nUser: {prompt}\nAssistant:"
+
+        def _call():
+            api_url = f"https://api-inference.huggingface.co/models/{self.model_name}"
+            headers = {"Authorization": f"Bearer {self.api_key}"}
+            payload = {
+                "inputs": full_prompt,
+                "parameters": {
+                    "temperature": self.temperature,
+                    "max_new_tokens": self.max_tokens,
+                    "return_full_text": False,
+                }
+            }
+            response = self.requests.post(api_url, headers=headers, json=payload, timeout=60)
+            
+            if response.status_code == 503:
+                # Model is loading, wait and retry will handle it
+                raise Exception("Model is loading (503). Retrying...")
+            
+            response.raise_for_status()
+            result = response.json()
+            
+            # Handle different response formats
+            if isinstance(result, list) and len(result) > 0:
+                return result[0].get("generated_text", "").strip()
+            elif isinstance(result, dict):
+                return result.get("generated_text", "").strip()
+            else:
+                raise LLMClientError(f"Unexpected response format: {result}")
+
+        logger.info(f"Calling Hugging Face model {self.model_name}")
         return self._retry_with_backoff(_call)
 
 
@@ -159,7 +212,7 @@ def get_llm_client(provider: str, model_name: str, temperature: float, max_token
     Factory function to create an LLM client based on provider.
 
     Args:
-        provider: "openai", "anthropic", or "google"
+        provider: "openai", "anthropic", "google", or "huggingface"
         model_name: Specific model identifier
         temperature: Sampling temperature
         max_tokens: Maximum tokens to generate
@@ -177,5 +230,7 @@ def get_llm_client(provider: str, model_name: str, temperature: float, max_token
         return AnthropicClient(ANTHROPIC_API_KEY, model_name, temperature, max_tokens)
     elif provider == "google":
         return GoogleClient(GOOGLE_API_KEY, model_name, temperature, max_tokens)
+    elif provider == "huggingface":
+        return HuggingFaceClient(HUGGINGFACE_API_KEY, model_name, temperature, max_tokens)
     else:
         raise ValueError(f"Unsupported LLM provider: {provider}")
