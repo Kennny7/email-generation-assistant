@@ -377,6 +377,7 @@ Check:
 Ensure generation step has been run first.
 
 </details>
+
 ---
 
 ### Evaluate
@@ -447,6 +448,7 @@ src/config.py
 - LLM evaluation provides scalable approximation
 
 </details>
+
 ---
 
 ## Custom Metrics Explained
@@ -554,7 +556,7 @@ MIT License
 
 ```
 Permission is hereby granted, free of charge, to any person obtaining a copy
-...
+```
 
 See the full license here: [LICENSE](LICENSE)
 
@@ -583,4 +585,3 @@ For issues, feature requests, or discussion:
 
 </details>
 
----
